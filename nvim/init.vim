@@ -7,13 +7,21 @@
 " disable elixir in vim-polyglot
 let g:polyglot_disabled = ['elixir']
 
-lua require('plugins')
+lua <<EOF
+require'plugins'
 
-" Plugin config
-" Neogit
-lua require('neogit').setup {integrations = {diffview = true}, signs = { section = { '', '' }, item = { '', '' }}, mappings = {popup = {["V"] = "RevertPopup", ["v"] = false}}}
-" Diffview
-lua require('diffview').setup()
+-- Plugin config
+--Neogit
+require'neogit'.setup {
+    integrations = {diffview = true}, 
+    signs = { section = { '', '' }, item = { '', '' }}, 
+    mappings = {popup = {["V"] = "RevertPopup", ["v"] = false}}
+}
+-- Diffview
+require'diffview'.setup()
+-- Treesitter
+require'nvim-treesitter.configs'.setup { highlight={ enable=true, disable={'elixir'} } }
+EOF
 
 " some good defaults
 syntax on

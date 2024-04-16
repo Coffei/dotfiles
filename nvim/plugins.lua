@@ -44,4 +44,5 @@ return require('packer').startup(function()
   }
   use 'mhinz/vim-mix-format'
   use 'kdheepak/lazygit.nvim'
+  use { 'nvim-treesitter/nvim-treesitter', run = ':TSUpdate' }
 end)
