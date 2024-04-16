@@ -11,6 +11,6 @@
             }
         }
     },
-    "coc.preferences.formatOnSaveFiletypes": ["elixir"],
+    "coc.preferences.formatOnSaveFiletypes": ["elixir", "javascript", "javascriptreact"],
     "java.format.settings.url": "/home/jtrantin/.config/coc/extensions/node_modules/redhat.java/eclipse-formatter.xml"
 }
