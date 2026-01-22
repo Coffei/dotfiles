@@ -9,7 +9,7 @@ return require('packer').startup(function()
 
   use {'junegunn/fzf.vim', requires = {'junegunn/fzf'}}
   use 'stsewd/fzf-checkout.vim'
-  use 'antoinemadec/coc-fzf'
+  --use 'antoinemadec/coc-fzf'
 
   use 'tpope/vim-surround'
   use 'elixir-lang/vim-elixir'
@@ -25,7 +25,7 @@ return require('packer').startup(function()
   use 'jparise/ale'
   use 'sheerun/vim-polyglot'
   use 'python-mode/python-mode'
-  use {'neoclide/coc.nvim', branch = 'release'}
+  --use {'neoclide/coc.nvim', branch = 'release'}
   use 'tpope/vim-projectionist'
   use 'andyl/vim-projectionist-elixir'
   use 'preservim/nerdtree'
@@ -45,4 +45,30 @@ return require('packer').startup(function()
   use 'mhinz/vim-mix-format'
   use 'kdheepak/lazygit.nvim'
   use { 'nvim-treesitter/nvim-treesitter', run = ':TSUpdate' }
+  use 'neovim/nvim-lspconfig'
+  use { 'gfanto/fzf-lsp.nvim', requires= {'nvim-lua/plenary.nvim'}}
+  use { 'hrsh7th/nvim-cmp', requires = {'hrsh7th/cmp-nvim-lsp', 'hrsh7th/cmp-buffer', 'hrsh7th/cmp-path', 'hrsh7th/cmp-cmdline', 'hrsh7th/cmp-vsnip', 'hrsh7th/vim-vsnip', 'hrsh7th/cmp-nvim-lsp-signature-help'} }
+  use { 'Bekaboo/dropbar.nvim', requires = { 'nvim-telescope/telescope-fzf-native.nvim' } }
+  use 'hiphish/rainbow-delimiters.nvim'
+  use 'tzachar/local-highlight.nvim'
+  use 'lukas-reineke/indent-blankline.nvim'
+  -- use 'nvim-orgmode/orgmode'
+  use 'jceb/vim-orgmode'
+
+  -- dad bod ecosystem
+  use 'tpope/vim-dadbod'
+  use 'kristijanhusak/vim-dadbod-ui'
+  use 'kristijanhusak/vim-dadbod-completion'
+
+  -- AI
+  -- use({
+  --     "olimorris/codecompanion.nvim",
+  --     config = function()
+  --       require("codecompanion").setup()
+  --     end,
+  --     requires = {
+  --       "nvim-lua/plenary.nvim",
+  --       "nvim-treesitter/nvim-treesitter",
+  --     }
+  --   })
 end)
