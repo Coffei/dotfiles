@@ -1,0 +1,70 @@
+[language-server.elixir-ls.config]
+elixirLS.dialyzerEnabled = false
+
+[language-server.expert]
+command = "expert"
+args = ["--stdio"]
+
+[language-server.cspell]
+command = "cspell-lsp"
+args = ["--stdio"]
+
+[language-server.scls]
+command = "simple-completion-language-server"
+
+[language-server.scls.config]
+max_completion_items = 20           # set max completion results len for each group: words, snippets, unicode-input
+feature_words = true                 # enable completion by word
+feature_snippets = false              # enable snippets
+snippets_first = false                # completions will return before snippets by default
+snippets_inline_by_word_tail = false # suggest snippets by WORD tail, for example text `xsq|` become `x^2|` when snippet `sq` has body `^2`
+feature_unicode_input = false        # enable "unicode input"
+feature_paths = true                # enable path completion
+feature_citations = false            # enable citation completion (only on `citation` feature enabled)
+
+# [language-server.ai]
+# command = "lsp-ai"
+
+# [language-server.ai.config]
+# memory.file_store = {}
+
+# [language-server.ai.config.models.local-llama]
+# type = "open_ai"
+# # llama-server default port is 8080
+# chat_endpoint = "http://localhost:8012/v1/chat/completions"
+# completions_endpoint = "http://localhost:8012/v1/completions"
+# model = "local-model" # This can be any string for llama.cpp
+# auth_token = "not-required"
+
+# # Set this model for completions
+# [language-server.ai.config.completion]
+# model = "local-llama"
+
+# [language-server.ai.config.completion.parameters]
+# max_context = 8000
+# max_tokens = 512
+
+# [language-server.ai.config.completion.parameters.fim]
+# start = "<|fim_prefix|>"
+# middle = "<|fim_suffix|>"
+# end = "<|fim_middle|>"
+
+[[language]]
+name = "elixir"
+auto-format = true
+language-servers = ["elixir-ls", "cspell", "scls"]
+
+[[language]]
+name = "heex"
+auto-format = true
+language-servers = ["elixir-ls", "cspell", "scls"]
+
+[[language]]
+name = "markdown"
+language-servers = ["marksman", "cspell", "scls"]
+auto-format = false
+
+[[language]]
+name = "git-commit"
+language-servers = ["cspell", "scls"]
+auto-format = false
