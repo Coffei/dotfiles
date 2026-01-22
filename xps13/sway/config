@@ -237,8 +237,8 @@ bindsym ctrl+F7 exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
 bindsym $mod+Tab workspace next
 bindsym $mod+Shift+Tab workspace prev
 bindsym Mod1+Tab workspace back_and_forth
-bindsym Print exec grimshot save screen  ~/Pictures/$(date +%Y-%m-%d-%H:%M:%S).png
-bindsym shift+Print exec grimshot save area  ~/Pictures/$(date +%Y-%m-%d-%H:%M:%S).png
+bindsym Print exec grimshot save area  ~/Pictures/Screenshots/$(date +%Y-%m-%d-%H:%M:%S).png
+bindsym shift+Print exec grimshot save screen  ~/Pictures/Screenshots/$(date +%Y-%m-%d-%H:%M:%S).png
 
 # multimedia
 bindsym XF86MonBrightnessUp exec brightnessctl set 10%+ # Increase Brightness
