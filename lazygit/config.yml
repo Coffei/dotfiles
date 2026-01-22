@@ -1,17 +1,26 @@
 gui:
   nerdFontsVersion: "3"
+  sidePanelWidth: 0.2 # gives you more space to show things side-by-side with difft
 keybinding:
   universal:
     pushFiles: 'p'
-    executeCustomCommand: '!'
+    executeShellCommand: '!'
 os:
-  edit: 'nvr -cc split --remote-wait +"edit $(pwd)/{{filename}}"'
+  # editPreset: 'vscode'
+  # edit: "zed {{filename}}"
+  # editAtLine: "zed {{filename}}:{{line}}"
+  edit: 'nvr -cc split --remote-wait +"edit {{filename}}"'
+git:
+  pagers:
+    - pager: delta --dark --paging=never -ns
+    - externalDiffCommand: difft --color=always --context 9999
+  truncateCopiedCommitHashesTo: 40
+  autoForwardBranches: none
 customCommands:
   - key: 'P'
     description: "Push current branch to upstream"
     context: 'global'
     loadingText: 'Pushing ...'
-    stream: true
     prompts:
       - type: 'menu'
         title: 'How to push?'
@@ -21,6 +30,12 @@ customCommands:
           - value: 'push mine HEAD --set-upstream'
           - value: 'push --force-with-lease'
     command: "git {{index .PromptResponses 0}}"
+    output: log
+  - key: 'V'
+    context: 'files'
+    description: 'Open Neovim vertical diff'
+    command: 'nvim -c "Gvdiffsplit" {{.SelectedFile.Name}}'
+    output: terminal
   - key: '<c-e>'
     command: 'nvr -cc split --remote-wait +"Git show {{.SelectedLocalCommit.Sha}}"'
     context: 'commits'
@@ -31,18 +46,29 @@ customCommands:
     description: "Fetch merge request ref"
     context: 'remotes'
     loadingText: 'Fetching'
-    stream: true
     prompts:
       - type: 'input'
         title: 'Enter the number of MR'
     command: "git fetch {{.SelectedRemote.Name}} '+refs/merge-requests/{{index .PromptResponses 0}}/*:refs/remotes/{{.SelectedRemote.Name}}/merge-requests/{{index .PromptResponses 0}}/*'"
+    output: log
   - key: 'M'
     description: "Fetch merge request ref and checkout to it"
     context: 'remotes'
     loadingText: 'Fetching'
-    stream: true
     prompts:
       - type: 'input'
         title: 'Enter the number of MR'
     command: "git fetch {{.SelectedRemote.Name}} '+refs/merge-requests/{{index .PromptResponses 0}}/*:refs/remotes/{{.SelectedRemote.Name}}/merge-requests/{{index .PromptResponses 0}}/*' && git checkout FETCH_HEAD"
-
+    output: log
+  - key: b
+    command: tig blame -- {{.SelectedFile.Name}}
+    context: files
+    description: blame file at tree
+  - key: b
+    command: tig blame {{.SelectedCommit.Hash}} -- {{.SelectedCommitFile.Name}}
+    context: commitFiles
+    description: blame file at revision
+  - key: B
+    command: tig blame -- {{.SelectedCommitFile.Name}}
+    context: commitFiles
+    description: blame file at tree
