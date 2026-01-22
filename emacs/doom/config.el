@@ -64,6 +64,18 @@
 (setq imenu-max-item-length 120)
 (setq-default fill-column 100)
 
+;; Likely improve performance
+(add-to-list 'default-frame-alist '(inhibit-double-buffering . t))
+
+;; Better title - includes project name now
+(after! projectile
+  (setq frame-title-format
+        '("%b — "
+          (:eval (let ((p (projectile-project-name)))
+                   (if (string= p "-") (:eval (abbreviate-file-name default-directory)) p)))
+          " — Doom Emacs")))
+
+
 ;; delete other window via ace
 (map! :leader
       :desc "ace-delete-window"
@@ -82,6 +94,9 @@
       :n "8" #'winum-select-window-8
       :n "9" #'winum-select-window-9)
 
+(map! :leader
+      :desc "Save all files"
+      "f a" #'save-some-buffers)
 (map! :after projectile :leader
       :desc "toggle impl and test"
       "f t" #'projectile-toggle-between-implementation-and-test)
@@ -92,6 +107,7 @@
   )
 
 (map! :after elixir-mode :map elixir-mode-map :desc "credo" :localleader "C" #'run-credo-checker)
+(map! :after elixir-ts-mode :map elixir-ts-mode-map :desc "credo" :localleader "C" #'run-credo-checker)
 (map! :map flycheck :desc "Show all flychecks" :leader "cX" #'flycheck-list-errors)
 
 ;; Add missing helm mapping to open stuff in other window
@@ -124,10 +140,17 @@
 ;; Enable auto-formatting only for the modes where it doesn' cause any issues, e.g.:
 ;; - Elixir
 ;; - JS - we now use ts-ls formatter
-;; Since (format +onsave) doesn't work well now (it uses non-lsp formatter) this should od the same
+;; Since (format +onsave) doesn't work well now (it uses non-lsp formatter) this should do the same
 ;; (setq +format-on-save-enabled-modes '(elixir-mode rjsx-mode))
 (add-hook! elixir-mode (add-hook 'before-save-hook 'lsp-format-buffer nil t))
+(add-hook! elixir-ts-mode (add-hook 'before-save-hook 'lsp-format-buffer nil t))
+(add-hook! heex-ts-mode (add-hook 'before-save-hook 'lsp-format-buffer nil t))
 (add-hook! rjsx-mode (add-hook 'before-save-hook 'lsp-format-buffer nil t))
+(add-hook! typescript-mode (add-hook 'before-save-hook 'lsp-format-buffer nil t))
+(setq-hook! 'web-mode-hook +format-with 'lsp)
+
+;; Fix main mode for heex files
+(delete '("\\.[lh]?eex\\'" . web-mode) auto-mode-alist)
 
 ;; Magit sort branches by last commit date
 (setq magit-list-refs-sortby "-committerdate")
@@ -145,6 +168,8 @@
 ;; Enable flyspell everywhere!
 (add-hook 'text-mode-hook
           (lambda () (flyspell-mode 1)))
+(add-hook 'prog-mode-hook
+          (lambda () (flyspell-mode 1)))
 
 (add-to-list 'doom-detect-indentation-excluded-modes 'elixir-mode)
 
@@ -155,14 +180,47 @@
 ;; change to 'after-change-major-mode ti set it everywhere
 (add-hook 'elixir-mode-hook (lambda ()
                               (modify-syntax-entry ?_ "w")))
+(add-hook 'elixir-ts-mode-hook (lambda ()
+                              (modify-syntax-entry ?_ "w")))
+;; Start LSP with Elixir TS Mode
+(add-hook 'elixir-ts-mode-hook (lambda () (lsp)))
+(add-hook 'heex-ts-mode-hook (lambda () (lsp)))
 ;; And add dabbrev company - doesn't work, the variable keeps getting edited by someone else
 ;; (add-hook 'elixir-mode-hook
 ;;           (lambda () (add-hook 'company-mode-hook
 ;;                                (lambda ()
 ;;                                  (setq-local company-backends '((:separate company-capf company-yasnippet company-dabbrev)))))))
+(map! :after elixir-ts-mode
+      :localleader
+      :map elixir-ts-mode-map
+      :prefix ("t" . "test")
+      "a" #'exunit-verify-all
+      "r" #'exunit-rerun
+      "v" #'exunit-verify
+      "T" #'exunit-toggle-file-and-test
+      "t" #'exunit-toggle-file-and-test-other-window
+      "s" #'exunit-verify-single)
+
+(map!
+ :map magit-status-mode-map
+ :prefix "y"
+ :desc "Copy current branch"
+ "B" (lambda ()
+       (interactive)
+       (let ((branch-name (magit-get-current-branch)))
+         (when branch-name
+           (kill-new branch-name)
+           (evil-echo (format "Current branch copied: %s" branch-name)))
+         (unless branch-name
+           (evil-echo "Could not determine current branch.")))))
+
 (use-package! xclip
   :config
   (setq xclip-program "wl-copy")
   (setq xclip-select-enable-clipboard t)
   (setq xclip-mode t)
   (setq xclip-method (quote wl-copy)))
+
+;; Set Java 17 for LSP
+(setq lsp-java-java-path "/usr/lib/jvm/java-17-openjdk-17.0.13.0.11-3.fc41.x86_64/bin/java")
+(setq +lsp-company-backends '(:separate company-capf company-yasnippet company-dabbrev))
