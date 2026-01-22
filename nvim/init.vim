@@ -3,6 +3,8 @@
 " let &packpath = &runtimepath
 " source ~/.vimrc
 
+source ~/.config/nvim/helix.vim/helix.vim
+
 set exrc
 set secure
 
