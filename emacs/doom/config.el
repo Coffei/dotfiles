@@ -56,7 +56,7 @@
 (setq evil-escape-key-sequence "fd")
 ;; using mm height seems backwards but it works for my current setups, it should
 ;; use resolution or DPI but I couldn't make that work
-(setq doom-font (font-spec :family "FiraCode Nerd Font Ret" :size 15))
+(setq doom-font (font-spec :family "FiraCode Nerd Font" :size 15))
 
 (setq evil-snipe-scope 'buffer)
 
