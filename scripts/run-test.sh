@@ -139,8 +139,8 @@ run_jest() {
 is_altworx_integration() {
     local arg="$1"
 
-    # Check if we're in ~/workspace/altworx/* AND the arg contains 'integration'
-    if [[ "$PWD" == "$HOME/workspace/altworx"* ]] && [[ "$arg" == *"integration"* ]]; then
+    # Check if we're in ~/workspace/altworx/* AND the arg contains 'integration' or 'apps/solutions'
+    if [[ "$PWD" == "$HOME/workspace/altworx"* ]] && [[ "$arg" == *"integration"* || "$arg" == *"apps/solutions"* ]]; then
         return 0
     fi
     return 1
