@@ -1,0 +1,47 @@
+theme = "akari-night"
+
+[editor]
+line-number = "relative"
+default-yank-register = "+"
+text-width = 100
+bufferline =  "multiple"
+
+[editor.soft-wrap]
+enable = true
+# max-wrap = 25 # increase value to reduce forced mid-word wrapping
+# max-indent-retain = 0
+# wrap-indicator = ""  # set wrap-indicator to "" to hide it
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "underline"
+
+[editor.diff]
+engine = "syntax"
+
+[editor.breadcrumb]
+enable = true
+
+[editor.files.save]
+trim-trailing-whitespace = true
+
+[keys.insert]
+f = { d = "normal_mode"}
+
+[keys.normal]
+space.B = ":echo %sh{git blame -L %{cursor_line},+1 %{buffer_name}}"
+"A-q" = ":reflow"
+
+[keys.normal.space.t]
+b = ':sh foot --hold sh -c "run-test --file %{buffer_name}" &> /dev/null'
+t = ':sh foot --hold sh -c "run-test --test %{buffer_name}:%{cursor_line}" &> /dev/null'
+a = ':sh foot --hold sh -c "run-test --all" &> /dev/null'
+r = ':sh foot --hold sh -c "run-test --last" &> /dev/null'
+
+[keys.normal.space.y]
+"f" = ":sh echo %{buffer_name} | wl-copy"
+"F" = ":sh sh -c '[ \"%{selection_line_start}\" = \"%{selection_line_end}\" ] && echo -n \"%{buffer_name}:%{selection_line_start}\" || echo -n \"%{buffer_name}:%{selection_line_start}-%{selection_line_end}\"' | wl-copy"
+
+[keys.history-picker]
+"A-u" = "back"
