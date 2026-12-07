@@ -1,12 +1,12 @@
 [language-server.elixir-ls.config]
 elixirLS.dialyzerEnabled = false
 
-[language-server.expert]
-command = "expert"
-args = ["--stdio"]
-
 [language-server.cspell]
 command = "cspell-lsp"
+args = ["--stdio"]
+
+[language-server.expert]
+command = "expert"
 args = ["--stdio"]
 
 [language-server.scls]
@@ -21,6 +21,10 @@ snippets_inline_by_word_tail = false # suggest snippets by WORD tail, for exampl
 feature_unicode_input = false        # enable "unicode input"
 feature_paths = true                # enable path completion
 feature_citations = false            # enable citation completion (only on `citation` feature enabled)
+
+[language-server.biome]
+command = "npx"
+args = ["--no-install", "biome", "lsp-proxy"]
 
 # [language-server.ai]
 # command = "lsp-ai"
@@ -52,15 +56,34 @@ feature_citations = false            # enable citation completion (only on `cita
 [[language]]
 name = "elixir"
 auto-format = true
-language-servers = ["elixir-ls", "cspell", "scls"]
+# language-servers = ["elixir-ls", "cspell", "scls"]
+language-servers = ["expert", "cspell", "scls"]
 
 [[language]]
 name = "heex"
 auto-format = true
-language-servers = ["elixir-ls", "cspell", "scls"]
+# language-servers = ["elixir-ls", "cspell", "scls"]
+language-servers = ["expert", "cspell", "scls"]
+
+[[language]]
+name = "javascript"
+language-servers = ["typescript-language-server", "cspell", "scls"]
+
+[[language]]
+name = "jsx"
+language-servers = ["typescript-language-server", "cspell", "scls"]
+
+[[language]]
+name = "typescript"
+language-servers = ["typescript-language-server", "cspell", "scls"]
+
+[[language]]
+name = "tsx"
+language-servers = ["typescript-language-server", "cspell", "scls"]
 
 [[language]]
 name = "markdown"
+indent = { tab-width = 2, unit = "  " }
 language-servers = ["marksman", "cspell", "scls"]
 auto-format = false
 
@@ -68,3 +91,10 @@ auto-format = false
 name = "git-commit"
 language-servers = ["cspell", "scls"]
 auto-format = false
+text-width = 72
+rulers = [54, 72]
+
+[[language]]
+name = "vue"
+formatter = { command = "prettier", args = ['--parser', 'vue'] }
+auto-format = true

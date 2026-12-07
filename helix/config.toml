@@ -22,6 +22,7 @@ f = { d = "normal_mode"}
 
 [keys.normal]
 space.B = ":echo %sh{git blame -L %{cursor_line},+1 %{buffer_name}}"
+"A-q" = ":reflow"
 
 [keys.normal.space.t]
 b = ':sh foot --hold sh -c "run-test --file %{buffer_name}" &> /dev/null'
